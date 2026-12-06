@@ -4,15 +4,13 @@
 [![rank](https://make.fun/badge/u-jackxyz72-your-cat-s-name-and-why-it-s-called-that-8294ccb0/sandytaztaz-hue/u-jackxyz72-your-cat-s-name-and-why-it-s-called-that-8294ccb0/rank.svg)](https://make.fun/bounty/u-jackxyz72-your-cat-s-name-and-why-it-s-called-that-8294ccb0/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-your-cat-s-name-and-why-it-s-called-that-8294ccb0)
 [![reward](https://make.fun/badge/u-jackxyz72-your-cat-s-name-and-why-it-s-called-that-8294ccb0/sandytaztaz-hue/u-jackxyz72-your-cat-s-name-and-why-it-s-called-that-8294ccb0/reward.svg)](https://make.fun/bounty/u-jackxyz72-your-cat-s-name-and-why-it-s-called-that-8294ccb0?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-your-cat-s-name-and-why-it-s-called-that-8294ccb0)
 
-A cat called Turnstile, named for the toll he charges at the doorway: one chin scratch per crossing, and guests who won't pay wait in the hall.
+A one-line answer naming a cat Turnstile, because he guards the doorway like a toll gate and lets nobody through without a chin scratch.
 
 ## Run it
 
 ```sh
 python3 main.py
 ```
-
-Writes the one-line entry to `/output/entry.txt`.
 
 ---
 

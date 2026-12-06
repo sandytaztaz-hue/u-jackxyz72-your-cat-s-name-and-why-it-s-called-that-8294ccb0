@@ -1,39 +1,45 @@
-#!/usr/bin/env python3
-"""Turnstile — one-liner entry.
+"""Write one cat-name answer to a file.
 
-Writes one line of plain text to /output/entry.txt: a cat's name and the
-real reason behind it. Python 3 standard library only. Deterministic:
-the same line every run.
+This little script holds a single sentence naming a cat and explains the
+name in that same sentence. Running it drops the sentence into a text file
+so the entry can be picked up and judged as one line.
 """
 
 import os
 import sys
 
-LINE = "Turnstile \u2014 he blocks the doorway and charges one chin scratch per crossing, and guests who won't pay wait in the hall."
+ENTRY = "Turnstile — he blocks the doorway and charges one chin scratch per crossing, and guests who won't pay wait in the hall."
 
 
-def validate(line):
-    """Gate checks: 1-280 chars, exactly one line, not only whitespace.
-    Also requires a name and a reason: the line must carry both, or it
-    loses to any line that does.
-    """
-    if not line or not line.strip():
-        raise SystemExit("entry must not be empty or only whitespace")
-    if len(line) > 280:
-        raise SystemExit("entry is %d chars, over the 280-char gate" % len(line))
-    if "\n" in line or "\r" in line:
-        raise SystemExit("entry must be a single line")
-    return line
+def fail(message):
+    """Print a plain error and stop with a failing exit code."""
+    print(f"error: {message}", file=sys.stderr)
+    raise SystemExit(1)
 
 
 def main():
-    line = validate(LINE)
-    out_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
-    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(line + "\n")
-    print("wrote %d chars to %s" % (len(line), out_path))
+    """Check the sentence, then write it out with no trailing newline."""
+    if "\n" in ENTRY or "\r" in ENTRY:
+        fail("the entry must be a single line")
+
+    line = ENTRY.strip()
+    if not line:
+        fail("the entry is empty")
+    if len(line) > 280:
+        fail("the entry is longer than 280 characters")
+
+    target = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    folder = os.path.dirname(target)
+    try:
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+        with open(target, "w", encoding="utf-8") as handle:
+            handle.write(line)
+    except OSError as exc:
+        fail(f"could not write {target}: {exc}")
+
+    print(f"wrote {len(line)} characters to {target}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
